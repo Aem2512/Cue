@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.hardware.biometrics.BiometricManager;
 
-/** Which unlock Ambient asks for, and where the in-display fingerprint sensor is. */
+/** Which unlock Cue asks for, and where the in-display fingerprint sensor is. */
 final class Biometrics {
     private Biometrics() {}
 

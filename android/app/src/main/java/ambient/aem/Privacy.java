@@ -11,8 +11,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Android's own lock-screen privacy, which Ambient always follows: when the system would hide a
- * notification's content on the lock screen, Ambient shows only the app (no sender, photo or text).
+ * Android's own lock-screen privacy, which Cue always follows: when the system would hide a
+ * notification's content on the lock screen, Cue shows only the app (no sender, photo or text).
  */
 final class Privacy {
     private Privacy() {}

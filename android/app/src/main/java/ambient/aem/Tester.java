@@ -40,7 +40,7 @@ final class Tester {
         for (String p : CHAT_APPS) if (pm.getLaunchIntentForPackage(p) != null) { chat = p; break; }
 
         List<Item> seq = new java.util.ArrayList<>();
-        String hello = "Hello from Ambient!", body = "This is a test notification from Ambient.";
+        String hello = "Hello from Cue!", body = "This is a test notification from Cue.";
         switch (kind) {
             case MESSAGE:
                 seq.add(item(app, chat, "Jamie Bishop", "Are we still on for tonight?", "JB", 1, dp));
@@ -82,7 +82,7 @@ final class Tester {
         it.text = text;
         it.count = count;
         if (initials != null) it.photo = avatar(initials, Math.round(180 * dp));
-        try { it.label = String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))); } catch (Exception e) { it.label = "Ambient"; }
+        try { it.label = String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))); } catch (Exception e) { it.label = "Cue"; }
         it.icon = Icons.appIcon(app, pkg, Math.round(160 * dp));
         it.accent = Icons.accent(0, it.icon);
         return it;

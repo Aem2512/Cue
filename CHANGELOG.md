@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+- Ambient is now called Cue. Everything else stays: your settings, and updates install over the old app.
+- Cue is open source under GPL-3.0.
+
 ## 1.3.3
 - Samsung (One UI): Ambient stayed hidden over Always On Display and never left. Phones that don't let it wake the screen now get the Classic Mode window automatically.
 - Ambient no longer waits for the screen to come back before leaving.

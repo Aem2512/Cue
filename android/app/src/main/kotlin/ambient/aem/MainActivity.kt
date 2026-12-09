@@ -328,7 +328,7 @@ private fun MainPage(tick: Int, go: (Screen) -> Unit) {
 
     val missing = remember(tick) { missingNames(perms) }
     var warnGone by remember(tick) { mutableStateOf(P.sp(ctx).getString("warnDismissed", "") == missing) }
-    Page(title = "Ambient", immersive = true) {
+    Page(title = "Cue", immersive = true) {
         StretchList {
             if (missing.isNotEmpty() && !warnGone) {
                 item {
@@ -516,7 +516,7 @@ private fun tick(ctx: Context) {
 // ---------------------------------------------------------------- hero
 
 /**
- * The main page's list, led by a wide Ambient logo card. Pulling down past the top stretches the
+ * The main page's list, led by a wide Cue logo card. Pulling down past the top stretches the
  * card (with resistance) and the logo grows; letting go springs it back, like ColorOS. The rest of
  * the list keeps COUI's own overscroll at the bottom.
  */
@@ -606,7 +606,7 @@ private fun Hero(pull: Float) {
 
 // ---------------------------------------------------------------- missing-permission warning
 
-/** The permissions Ambient cannot work without, by name (empty when all is well). */
+/** The permissions Cue cannot work without, by name (empty when all is well). */
 private fun missingNames(p: Perms): String = listOfNotNull(
     if (!p.listener) "Notification Access" else null,
     if (!p.a11y) "Accessibility" else null,
@@ -614,7 +614,7 @@ private fun missingNames(p: Perms): String = listOfNotNull(
 ).joinToString(", ")
 
 /**
- * A red notice at the top of Settings while something Ambient needs is switched off (ColorOS Phone
+ * A red notice at the top of Settings while something Cue needs is switched off (ColorOS Phone
  * Manager may turn Accessibility off by itself). Tap it to open the setup guide; the × hides it
  * until a different permission goes missing.
  */
@@ -633,7 +633,7 @@ private fun PermissionWarning(missing: String, onFix: () -> Unit, onDismiss: () 
     ) {
         Box(Modifier.padding(start = 14.dp).size(width = 4.dp, height = 44.dp).background(red, androidx.compose.foundation.shape.RoundedCornerShape(2.dp)))
         androidx.compose.foundation.layout.Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 14.dp)) {
-            Text(text = "Ambient can't work right now", color = red, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+            Text(text = "Cue can't work right now", color = red, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
             Text(text = "Off: $missing. Phone Manager may have switched it off. Tap to fix.", fontSize = 13.sp)
         }
         Box(
@@ -654,7 +654,7 @@ private fun UnlockChoice() {
     var mode by remember { mutableStateOf(Biometrics.mode(ctx)) }
     RadioButtonPreference(
         title = "Face and Fingerprint",
-        summary = "Raising the phone or tapping Ambient starts the face scan. Touching the fingerprint area scans your finger instead.",
+        summary = "Raising the phone or tapping Cue starts the face scan. Touching the fingerprint area scans your finger instead.",
         selected = mode == Biometrics.FACE,
         onClick = { mode = Biometrics.FACE; Biometrics.mode(ctx, mode) },
         cardListPosition = cardListPositionOf(0, 2),
@@ -685,7 +685,7 @@ private fun GuidePage(tick: Int, done: () -> Unit) {
     val pkgUri = Uri.parse("package:" + ctx.packageName)
     val appInfo = { open(ctx, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkgUri)) }
     fun st(ok: Boolean) = if (ok) "On" else "Set up"
-    Page(title = "Set Up Ambient", immersive = true) {
+    Page(title = "Set Up Cue", immersive = true) {
         PageList {
             item { SectionHeader("1  Permissions") }
             item {
@@ -705,14 +705,14 @@ private fun GuidePage(tick: Int, done: () -> Unit) {
                     )
                     ArrowPreference(
                         title = "Accessibility",
-                        summary = "Lets Ambient appear over the lock screen and wake or lock the screen. It reads nothing on your screen.",
+                        summary = "Lets Cue appear over the lock screen and wake or lock the screen. It reads nothing on your screen.",
                         statusText = st(perms.a11y),
                         cardListPosition = cardListPositionOf(2, 5),
                         onClick = { open(ctx, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
                     )
                     ArrowPreference(
                         title = "Battery: Unrestricted",
-                        summary = "So the system does not stop Ambient in the background.",
+                        summary = "So the system does not stop Cue in the background.",
                         statusText = st(perms.battery),
                         cardListPosition = cardListPositionOf(3, 5),
                         onClick = { open(ctx, Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkgUri)) },
@@ -731,19 +731,19 @@ private fun GuidePage(tick: Int, done: () -> Unit) {
                 GroupCard {
                     ArrowPreference(
                         title = "Phone Manager",
-                        summary = "Phone Manager may warn about Ambient or switch it off, because it uses Accessibility. If it does, open the warning, choose to trust or allow Ambient, then turn Ambient back on in Accessibility.",
+                        summary = "Phone Manager may warn about Cue or switch it off, because it uses Accessibility. If it does, open the warning, choose to trust or allow Cue, then turn Cue back on in Accessibility.",
                         cardListPosition = cardListPositionOf(0, 3),
                         onClick = { openPhoneManager(ctx) },
                     )
                     ArrowPreference(
                         title = "Background Activity",
-                        summary = "In App Info › Battery usage, turn on Allow background activity and Allow auto launch, so ColorOS does not close Ambient.",
+                        summary = "In App Info › Battery usage, turn on Allow background activity and Allow auto launch, so ColorOS does not close Cue.",
                         cardListPosition = cardListPositionOf(1, 3),
                         onClick = appInfo,
                     )
                     ArrowPreference(
                         title = "System Notification Wake",
-                        summary = "Turn off the system's own option that wakes the screen for notifications, so it does not fight Ambient.",
+                        summary = "Turn off the system's own option that wakes the screen for notifications, so it does not fight Cue.",
                         cardListPosition = cardListPositionOf(2, 3),
                         onClick = { open(ctx, Intent(Settings.ACTION_DISPLAY_SETTINGS)) },
                     )
@@ -818,7 +818,7 @@ private fun ContentPage(back: () -> Unit) {
                         checked = show,
                         onCheckedChange = { show = it; P.set(ctx, P.CONTENT, it) },
                         title = "Show Content",
-                        summary = if (sysAll) "Android hides notification content on your lock screen, so Ambient does too"
+                        summary = if (sysAll) "Android hides notification content on your lock screen, so Cue does too"
                             else "Message text under the title. Apps whose content Android hides on the lock screen stay hidden",
                         cardListPosition = cardListPositionOf(0, 1),
                     )
@@ -1107,7 +1107,7 @@ private fun UpdatesPage(back: () -> Unit, tick: Int) {
                     ArrowPreference(
                         title = if (available) "Download and Install $latest" else "Download and Install",
                         startAction = tile(COUIIcons.Download, 0xFF30B0C7),
-                        summary = if (available) "Downloads inside Ambient, checks it is signed with Ambient's key, then Android asks you to confirm." else "No update to install.",
+                        summary = if (available) "Downloads inside Cue, checks it is signed with Cue's key, then Android asks you to confirm." else "No update to install.",
                         statusText = progress,
                         enabled = available && !busy,
                         cardListPosition = cardListPositionOf(1, 2),
@@ -1237,7 +1237,7 @@ private fun AmbientPreview(ver: Int, noctis: Boolean) {
                 Box(Modifier.size(width = pw.dp, height = frameDp.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
                     Image(bitmap = icon, contentDescription = null, modifier = Modifier.size(iconDp.dp))
                 }
-                Text(text = "Hello from Ambient!", color = Color.White, fontSize = (16f * v[6] * s).sp,
+                Text(text = "Hello from Cue!", color = Color.White, fontSize = (16f * v[6] * s).sp,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1)
                 Text(text = "This is a test notification.", color = Color(0xFFA1A1A6), fontSize = (14f * v[6] * s).sp, maxLines = 2)
             }
@@ -1260,7 +1260,7 @@ private fun AdvancedPage(back: () -> Unit, go: (Screen) -> Unit, resetAll: () ->
     ) { uri -> if (uri != null) backupState = if (Backup.write(ctx0, uri)) "Saved" else "Failed" }
     val importL = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
-    ) { uri -> if (uri != null) importState = if (Backup.read(ctx0, uri)) "Imported" else "Not an Ambient backup" }
+    ) { uri -> if (uri != null) importState = if (Backup.read(ctx0, uri)) "Imported" else "Not an Cue backup" }
     if (askReset) Confirm("Reset App Settings?", "Every setting and Fine Tuning value goes back to its default, and the setup guide shows again.", "Reset", resetAll) { askReset = false }
     val ctx = LocalContext.current
     var copied by remember { mutableStateOf(false) }
@@ -1316,7 +1316,7 @@ private fun AdvancedPage(back: () -> Unit, go: (Screen) -> Unit, resetAll: () ->
                         summary = "Save every setting and Fine Tuning value to a file",
                         statusText = backupState,
                         cardListPosition = cardListPositionOf(1, 4),
-                        onClick = { exportL.launch("ambient-settings.json") },
+                        onClick = { exportL.launch("cue-settings.json") },
                     )
                     ArrowPreference(
                         title = "Import Backup",
@@ -1345,7 +1345,7 @@ private fun AdvancedPage(back: () -> Unit, go: (Screen) -> Unit, resetAll: () ->
                         cardListPosition = cardListPositionOf(1, 3),
                         onClick = {
                             val cm = ctx.getSystemService(ClipboardManager::class.java)
-                            cm.setPrimaryClip(ClipData.newPlainText("Ambient log", P.readLog(ctx)))
+                            cm.setPrimaryClip(ClipData.newPlainText("Cue log", P.readLog(ctx)))
                             copied = true
                         },
                     )

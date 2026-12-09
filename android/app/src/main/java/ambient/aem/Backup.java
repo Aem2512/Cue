@@ -39,7 +39,7 @@ final class Backup {
                 prefs.put(e.getKey(), o);
             }
             JSONObject root = new JSONObject();
-            root.put("app", "ambient");
+            root.put("app", "cue");
             root.put("version", 1);
             root.put("prefs", prefs);
             try (OutputStream out = c.getContentResolver().openOutputStream(uri, "wt")) {
@@ -63,7 +63,8 @@ final class Backup {
                 while ((n = in.read(b)) > 0) { buf.write(b, 0, n); if (buf.size() > 512 * 1024) return false; }
             }
             JSONObject root = new JSONObject(buf.toString("UTF-8"));
-            if (!"ambient".equals(root.optString("app"))) return false;
+            String app = root.optString("app");
+            if (!"cue".equals(app) && !"ambient".equals(app)) return false;
             JSONObject prefs = root.getJSONObject("prefs");
             SharedPreferences.Editor ed = P.sp(c).edit();
             for (Iterator<String> it = prefs.keys(); it.hasNext(); ) {

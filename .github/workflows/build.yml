@@ -1,4 +1,4 @@
-name: Build Ambient APK
+name: Build Cue APK
 
 on:
   workflow_dispatch:
@@ -92,13 +92,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V=$(grep -m1 'versionName' android/app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
-          cp signed.apk "Ambient-$V.apk"
+          cp signed.apk "Cue-$V.apk"
           # release notes: this version's section of CHANGELOG.md (falls back to the commit title)
           awk -v v="$V" '$0 == "## " v {f=1; next} /^## /{f=0} f' CHANGELOG.md | sed '/^$/d' > notes.md
           [ -s notes.md ] || git log -1 --pretty=%s > notes.md
           if gh release view "v$V" >/dev/null 2>&1; then
-            gh release upload "v$V" "Ambient-$V.apk" --clobber
+            gh release upload "v$V" "Cue-$V.apk" --clobber
             gh release edit "v$V" --notes-file notes.md
           else
-            gh release create "v$V" "Ambient-$V.apk" --title "Ambient $V" --notes-file notes.md
+            gh release create "v$V" "Cue-$V.apk" --title "Cue $V" --notes-file notes.md
           fi

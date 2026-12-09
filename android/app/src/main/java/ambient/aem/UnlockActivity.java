@@ -6,10 +6,10 @@ import android.os.Bundle;
 
 /**
  * Invisible: asks the system to unlock (face scan, or the PIN pad when the face is not recognised),
- * then closes. Started when you tap Ambient or raise the phone.
+ * then closes. Started when you tap Cue or raise the phone.
  */
 public class UnlockActivity extends Activity {
-    /** Set by Ambient when its icon is tapped: the notification to open once unlocked. */
+    /** Set by Cue when its icon is tapped: the notification to open once unlocked. */
     static volatile android.app.PendingIntent pendingOpen;
     static volatile String pendingCancel;
 
