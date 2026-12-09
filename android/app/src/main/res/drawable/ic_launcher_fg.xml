@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cue "Eclipse": warm light catching the edge of a dark disc (concept C5, dark), with a glossy
-     band along its lower edge (the same curved shine as Trace's peel, at the bottom). -->
+<!-- Cue "Soft badge": a coral rounded square with a frosted bead resting on it (concept C7, dark),
+     with a glossy band along its lower edge (the same curved shine as Trace's peel, at the bottom). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -12,24 +12,45 @@
         android:pivotY="54"
         android:scaleX="0.667"
         android:scaleY="0.667">
-        <path android:pathData="M66.8,35.7A23,23 0,1 1,35.7 66.8A22,22 0,0 0,66.8 35.7Z">
+        <group android:translateY="3">
+            <path
+                android:fillColor="#40000000"
+                android:pathData="M40,34H62A12,12 0,0 1,74 46V68A12,12 0,0 1,62 80H40A12,12 0,0 1,28 68V46A12,12 0,0 1,40 34Z" />
+        </group>
+        <path android:pathData="M40,34H62A12,12 0,0 1,74 46V68A12,12 0,0 1,62 80H40A12,12 0,0 1,28 68V46A12,12 0,0 1,40 34Z">
             <aapt:attr name="android:fillColor">
                 <gradient
                     android:type="linear"
-                    android:startX="33"
-                    android:startY="33"
-                    android:endX="79"
-                    android:endY="79">
-                    <item android:offset="0" android:color="#FFFFD9B8" />
-                    <item android:offset="1" android:color="#FFFF8F6B" />
+                    android:startX="28"
+                    android:startY="34"
+                    android:endX="74"
+                    android:endY="80">
+                    <item android:offset="0" android:color="#FFFF9A7A" />
+                    <item android:offset="1" android:color="#FFF2557F" />
                 </gradient>
             </aapt:attr>
         </path>
         <group android:name="sheen">
-            <clip-path android:pathData="M66.8,35.7A23,23 0,1 1,35.7 66.8A22,22 0,0 0,66.8 35.7Z" />
+            <clip-path android:pathData="M40,34H62A12,12 0,0 1,74 46V68A12,12 0,0 1,62 80H40A12,12 0,0 1,28 68V46A12,12 0,0 1,40 34Z" />
             <path
-                android:fillColor="#2EFFFFFF"
+                android:fillColor="#33FFFFFF"
                 android:pathData="M20,68C38,63 52,62 92,70V96H20Z" />
         </group>
+        <path
+            android:fillColor="#4D000000"
+            android:pathData="M61,39.5a11,11 0,1 0,22 0a11,11 0,1 0,-22 0Z" />
+        <path android:pathData="M61,37a11,11 0,1 0,22 0a11,11 0,1 0,-22 0Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="61"
+                    android:startY="26"
+                    android:endX="83"
+                    android:endY="48">
+                    <item android:offset="0" android:color="#F2FFFFFF" />
+                    <item android:offset="1" android:color="#D9FFD9E3" />
+                </gradient>
+            </aapt:attr>
+        </path>
     </group>
 </vector>

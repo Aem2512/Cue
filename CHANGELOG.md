@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4
+- New app icon: a coral rounded square with a frosted dot resting on it, with the same glossy shine along its lower edge as Trace's icon.
+- Themed icon: the dot has its own tone, between the background and the square, with a small gap so it stands out.
+
 ## 1.4.3
 - App icon: the round glow is gone; the crescent now has a glossy band along its lower edge, the same shine as Trace's icon.
 
