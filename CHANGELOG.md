@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.3
+- App icon: the round glow is gone; the crescent now has a glossy band along its lower edge, the same shine as Trace's icon.
+
 ## 1.4.2
 - New app icon: warm light catching the edge of a dark disc, with a ColorOS themed version. The card at the top of Settings shows it too.
 - Credits at the bottom of Settings: who made Cue, a link to the source on GitHub, and what it is built with.

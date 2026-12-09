@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cue "Eclipse": warm light catching the edge of a dark disc (concept C5, dark). -->
+<!-- Cue "Eclipse": warm light catching the edge of a dark disc (concept C5, dark), with a glossy
+     band along its lower edge (the same curved shine as Trace's peel, at the bottom). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -11,19 +12,6 @@
         android:pivotY="54"
         android:scaleX="0.667"
         android:scaleY="0.667">
-        <path android:pathData="M24,58a34,34 0,1 0,68 0a34,34 0,1 0,-68 0Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:type="radial"
-                    android:centerX="60"
-                    android:centerY="60"
-                    android:gradientRadius="34">
-                    <item android:offset="0" android:color="#73FF9E73" />
-                    <item android:offset="0.55" android:color="#33FF9E73" />
-                    <item android:offset="1" android:color="#00FF9E73" />
-                </gradient>
-            </aapt:attr>
-        </path>
         <path android:pathData="M66.8,35.7A23,23 0,1 1,35.7 66.8A22,22 0,0 0,66.8 35.7Z">
             <aapt:attr name="android:fillColor">
                 <gradient
@@ -37,5 +25,11 @@
                 </gradient>
             </aapt:attr>
         </path>
+        <group android:name="sheen">
+            <clip-path android:pathData="M66.8,35.7A23,23 0,1 1,35.7 66.8A22,22 0,0 0,66.8 35.7Z" />
+            <path
+                android:fillColor="#2EFFFFFF"
+                android:pathData="M20,68C38,63 52,62 92,70V96H20Z" />
+        </group>
     </group>
 </vector>
