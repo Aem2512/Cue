@@ -152,7 +152,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { Guide, Main, Content, Packs, Shape, Updates, Advanced, Tuning, Log }
+private enum class Screen { Guide, Main, Content, Packs, Shape, Updates, Advanced, Tuning, Log, Versions }
 
 
 private fun test(ctx: Context, contact: Boolean) = Tester.send(ctx, contact)
@@ -208,7 +208,7 @@ private fun SettingsApp(tick: Int, start: String? = null) {
     }
     val back = {
         if (screen == Screen.Guide) P.set(ctx, P.GUIDE_DONE, true)
-        screen = if (screen == Screen.Log || screen == Screen.Tuning) Screen.Advanced else Screen.Main
+        screen = if (screen == Screen.Log || screen == Screen.Tuning || screen == Screen.Versions) Screen.Advanced else Screen.Main
     }
     // the phone's own accent colour (Material You / ColorOS theme colour) for switches, sliders, links
     val accent = remember(tick) {
@@ -240,6 +240,7 @@ private fun SettingsApp(tick: Int, start: String? = null) {
                         Screen.Packs -> PacksPage(back)
                         Screen.Shape -> ShapePage(back)
                         Screen.Advanced -> AdvancedPage(back, { screen = it }) { P.resetAll(ctx); screen = Screen.Guide }
+                        Screen.Versions -> VersionsPage(back)
                         Screen.Log -> LogPage(back)
                         Screen.Tuning -> TuningPage(back)
                         Screen.Updates -> UpdatesPage(back, tick)
@@ -1055,6 +1056,7 @@ private fun UpdatesPage(back: () -> Unit, tick: Int) {
     var progress by remember { mutableStateOf<String?>(null) }
     var auto by remember { mutableStateOf(Updater.auto(ctx)) }
     var notifyAsked by remember { mutableIntStateOf(0) }
+    val changelog = remember { Changelog.load(ctx) }
 
     fun check() {
         if (busy) return
@@ -1117,11 +1119,12 @@ private fun UpdatesPage(back: () -> Unit, tick: Int) {
             }
             if (available && notes.isNotBlank()) {
                 item { SectionHeader("What's new in $latest") }
-                item {
-                    GroupCard {
-                        Text(text = notes.trim(), fontSize = 14.sp, modifier = Modifier.padding(16.dp))
-                    }
-                }
+                item { NoteCard(Changelog.tidyBody(notes)) }
+            }
+            val mine = changelog.firstOrNull { it.version == current }
+            if (mine != null && mine.notes.isNotBlank()) {
+                item { SectionHeader(if (available) "Installed: $current" else "What's new in $current") }
+                item { NoteCard(mine.notes) }
             }
             item { SectionHeader("Automatic Check") }
             item {
@@ -1334,6 +1337,18 @@ private fun AdvancedPage(back: () -> Unit, go: (Screen) -> Unit, resetAll: () ->
                     )
                 }
             }
+            item {
+                GroupCard {
+                    ArrowPreference(
+                        title = "Version History",
+                        startAction = tile(COUIIcons.Notes, 0xFFFF9F0A),
+                        summary = "Every Cue version and what it changed",
+                        statusText = remember { Updater.current(ctx) },
+                        cardListPosition = cardListPositionOf(0, 1),
+                        onClick = { go(Screen.Versions) },
+                    )
+                }
+            }
             item { SectionHeader("Log") }
             item {
                 GroupCard {
@@ -1377,6 +1392,33 @@ private fun LogPage(back: () -> Unit) {
                         modifier = Modifier.padding(16.dp),
                     )
                 }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- release notes
+
+/** A block of release notes inside a card. */
+@Composable
+private fun NoteCard(text: String) {
+    GroupCard { Text(text = text, fontSize = 14.sp, modifier = Modifier.padding(16.dp)) }
+}
+
+/** Every Cue version and what it changed, newest first (from CHANGELOG.md built into the app). */
+@Composable
+private fun VersionsPage(back: () -> Unit) {
+    val ctx = LocalContext.current
+    val entries = remember { Changelog.load(ctx) }
+    val current = remember { Updater.current(ctx) }
+    Page(title = "Version History", onBack = back, immersive = true) {
+        PageList {
+            if (entries.isEmpty()) {
+                item { NoteCard("No release notes in this build.") }
+            }
+            entries.forEach { e ->
+                item { SectionHeader(if (e.version == current) "${e.version} (installed)" else e.version) }
+                item { NoteCard(e.notes.ifBlank { "No notes." }) }
             }
         }
     }

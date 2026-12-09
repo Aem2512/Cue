@@ -16,8 +16,8 @@ android {
         applicationId = "ambient.aem"
         minSdk = 31
         targetSdk = 34
-        versionCode = 38
-        versionName = "1.4.0"
+        versionCode = 39
+        versionName = "1.4.1"
     }
     buildTypes {
         release {

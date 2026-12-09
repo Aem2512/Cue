@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+- Updates now shows the patch notes of your version (and of the new one when an update is waiting), like Trace.
+- New Advanced › Version History: every Cue version and what it changed.
+
 ## 1.4.0
 - Ambient is now called Cue. Everything else stays: your settings, and updates install over the old app.
 - Cue is open source under GPL-3.0.

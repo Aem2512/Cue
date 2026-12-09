@@ -44,6 +44,9 @@ jobs:
           set -e
           # The app is built as a module of the COUI17 build, so it uses the same toolchain.
           cp -r android/app coui17/ambient
+          # Release notes inside the app (Settings › Updates and Advanced › Version History).
+          mkdir -p coui17/ambient/src/main/assets
+          cp CHANGELOG.md coui17/ambient/src/main/assets/CHANGELOG.md
           echo 'include(":ambient")' >> coui17/settings.gradle.kts
           cd coui17
           ./gradlew --no-daemon :ambient:assembleRelease
