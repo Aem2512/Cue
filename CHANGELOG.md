@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+- New app icon: warm light catching the edge of a dark disc, with a ColorOS themed version. The card at the top of Settings shows it too.
+- Credits at the bottom of Settings: who made Cue, a link to the source on GitHub, and what it is built with.
+
 ## 1.4.1
 - Updates now shows the patch notes of your version (and of the new one when an update is waiting), like Trace.
 - New Advanced › Version History: every Cue version and what it changed.
