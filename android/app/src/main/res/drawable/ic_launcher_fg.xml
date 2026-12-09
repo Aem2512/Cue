@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Cue "Soft badge": a coral rounded square with a frosted bead resting on it (concept C7, dark),
-     with a glossy band along its lower edge (the same curved shine as Trace's peel, at the bottom). -->
+     with a diagonal, domed shine (bright side up) from the top-left corner. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -32,23 +32,37 @@
         </path>
         <group android:name="sheen">
             <clip-path android:pathData="M40,34H62A12,12 0,0 1,74 46V68A12,12 0,0 1,62 80H40A12,12 0,0 1,28 68V46A12,12 0,0 1,40 34Z" />
+            <!-- From the middle of the top-left corner's curve (31.5, 37.5), down and to the right at
+                 about 37 degrees, domed like the peel's curve; the bright side is the upper part. -->
             <path
-                android:fillColor="#33FFFFFF"
-                android:pathData="M20,68C38,63 52,62 92,70V96H20Z" />
+                android:fillColor="#38FFFFFF"
+                android:pathData="M31.5,37.5C53.1,42.4 69.2,54.6 80,73.9L110,73.9L110,-10L31.5,-10Z" />
         </group>
-        <path
-            android:fillColor="#4D000000"
-            android:pathData="M61,39.5a11,11 0,1 0,22 0a11,11 0,1 0,-22 0Z" />
-        <path android:pathData="M61,37a11,11 0,1 0,22 0a11,11 0,1 0,-22 0Z">
+        <!-- the dot's shadow: an even, subtle fade all around its edge -->
+        <path android:pathData="M57.5,37a14.5,14.5 0,1 0,29 0a14.5,14.5 0,1 0,-29 0Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="72"
+                    android:centerY="37"
+                    android:gradientRadius="14.5">
+                    <item android:offset="0.66" android:color="#38000000" />
+                    <item android:offset="0.8" android:color="#17000000" />
+                    <item android:offset="0.91" android:color="#06000000" />
+                    <item android:offset="1" android:color="#00000000" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M62,37a10,10 0,1 0,20 0a10,10 0,1 0,-20 0Z">
             <aapt:attr name="android:fillColor">
                 <gradient
                     android:type="linear"
-                    android:startX="61"
-                    android:startY="26"
-                    android:endX="83"
-                    android:endY="48">
-                    <item android:offset="0" android:color="#F2FFFFFF" />
-                    <item android:offset="1" android:color="#D9FFD9E3" />
+                    android:startX="62"
+                    android:startY="27"
+                    android:endX="82"
+                    android:endY="47">
+                    <item android:offset="0" android:color="#FFFFFFFF" />
+                    <item android:offset="1" android:color="#FFFFD9E3" />
                 </gradient>
             </aapt:attr>
         </path>

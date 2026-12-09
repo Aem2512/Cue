@@ -13,9 +13,9 @@
         android:scaleY="0.667">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M40,34H59.35A13,13 0,0 0,74 49.85V68A12,12 0,0 1,62 80H40A12,12 0,0 1,28 68V46A12,12 0,0 1,40 34Z" />
+            android:pathData="M40,34H60.38A12,12 0,0 0,74 48.83V68A12,12 0,0 1,62 80H40A12,12 0,0 1,28 68V46A12,12 0,0 1,40 34Z" />
         <path
             android:fillColor="#61FFFFFF"
-            android:pathData="M61,37a11,11 0,1 0,22 0a11,11 0,1 0,-22 0Z" />
+            android:pathData="M62,37a10,10 0,1 0,20 0a10,10 0,1 0,-20 0Z" />
     </group>
 </vector>

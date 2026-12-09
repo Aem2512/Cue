@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.5
+- App icon: the shine now runs diagonally from the top-left corner with a soft dome, bright on its upper side.
+- App icon: the dot is solid, a little smaller, with an even, subtle shadow all around.
+- The logo in the card at the top of Settings is twice as big.
+
 ## 1.4.4
 - New app icon: a coral rounded square with a frosted dot resting on it, with the same glossy shine along its lower edge as Trace's icon.
 - Themed icon: the dot has its own tone, between the background and the square, with a small gap so it stands out.

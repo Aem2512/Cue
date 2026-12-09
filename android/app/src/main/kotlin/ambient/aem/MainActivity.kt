@@ -43,6 +43,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
@@ -604,7 +605,7 @@ private fun Hero(pull: Float) {
         androidx.compose.foundation.Image(
             painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_fg),
             contentDescription = null,
-            modifier = Modifier.size(150.dp * z * (1f + 0.02f * breath)),
+            modifier = Modifier.requiredSize(300.dp * z * (1f + 0.02f * breath)),
         )
     }
 }
