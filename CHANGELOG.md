@@ -1,5 +1,8 @@
 # Changelog
 
+
+## 1.4.6
+- The glow behind the icon in Settings is the icon's own coral instead of the phone's theme colour.
 ## 1.4.5
 - App icon: the shine now runs diagonally from the top-left corner with a soft dome, bright on its upper side.
 - App icon: the dot is solid, a little smaller, with an even, subtle shadow all around.

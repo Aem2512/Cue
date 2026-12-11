@@ -571,7 +571,7 @@ private fun StretchList(content: LazyListScope.() -> Unit) {
 @Composable
 private fun Hero(pull: Float) {
     val ctx = LocalContext.current
-    val glow = remember { try { Color(ctx.getColor(android.R.color.system_accent1_400)) } catch (_: Throwable) { Color(0xFF3D8BFF) } }
+    val glow = Color(0xFFF8777C)   // the icon's own coral
     val extra = with(LocalDensity.current) { pull.toDp() }
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)
     val breath by androidx.compose.animation.core.rememberInfiniteTransition(label = "hero").animateFloat(
