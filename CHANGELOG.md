@@ -3,6 +3,10 @@
 
 
 
+
+## 1.4.9
+- New icon: a coral badge with a frosted dot, in the Flux dark style. The old icon stays in Settings › App Icon. Your home screen icon may need adding again once after this update.
+- Sliders tick under your finger again: they now use the vibration motor directly, so it works on every phone.
 ## 1.4.8
 - Check Now: the limit is 3 GitHub checks in 3 minutes (was 30).
 ## 1.4.7

@@ -153,7 +153,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { Guide, Main, Content, Packs, Shape, Updates, Advanced, Tuning, Log, Versions }
+private enum class Screen { Guide, Main, Content, Packs, Shape, Icons, Updates, Advanced, Tuning, Log, Versions }
 
 
 private fun test(ctx: Context, contact: Boolean) = Tester.send(ctx, contact)
@@ -240,6 +240,7 @@ private fun SettingsApp(tick: Int, start: String? = null) {
                         Screen.Content -> ContentPage(back)
                         Screen.Packs -> PacksPage(back)
                         Screen.Shape -> ShapePage(back)
+                        Screen.Icons -> IconsPage(back)
                         Screen.Advanced -> AdvancedPage(back, { screen = it }) { P.resetAll(ctx); screen = Screen.Guide }
                         Screen.Versions -> VersionsPage(back)
                         Screen.Log -> LogPage(back)
@@ -439,6 +440,17 @@ private fun MainPage(tick: Int, go: (Screen) -> Unit) {
             }
             item {
                 GroupCard {
+                    ArrowPreference(
+                        title = "App Icon",
+                        startAction = tile(COUIIcons.Theme, 0xFFFF6B5A),
+                        statusText = remember { iconName(currentIcon(ctx)) },
+                        cardListPosition = cardListPositionOf(0, 1),
+                        onClick = { go(Screen.Icons) },
+                    )
+                }
+            }
+            item {
+                GroupCard {
                     val updateReady = remember(tick) { Updater.available(ctx) }
                     ArrowPreference(
                         title = "Updates",                        startAction = tile(COUIIcons.Update, 0xFF34C759),
@@ -507,13 +519,33 @@ private fun ArrowPreference(
 }
 
 /** A light tick for each slider step (Advanced > Slider Haptics). */
+/**
+ * One light tick per slider step. It drives the vibration motor directly: a crisp composed tick on
+ * phones with good haptics, then the standard tick, then a very short pulse on simple motors. View
+ * haptics are not used: phone makers often switch them off or map them to nothing.
+ */
 private fun tick(ctx: Context) {
     if (!P.on(ctx, P.SLIDER_HAPTIC)) return
-    val v = (ctx as? android.app.Activity)?.window?.decorView ?: return
-    v.performHapticFeedback(
-        if (android.os.Build.VERSION.SDK_INT >= 34) android.view.HapticFeedbackConstants.SEGMENT_FREQUENT_TICK
-        else android.view.HapticFeedbackConstants.CLOCK_TICK,
-    )
+    try {
+        val vib = ctx.getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator ?: return
+        if (!vib.hasVibrator()) return
+        val e = when {
+            vib.areAllPrimitivesSupported(android.os.VibrationEffect.Composition.PRIMITIVE_LOW_TICK) ->
+                android.os.VibrationEffect.startComposition().addPrimitive(android.os.VibrationEffect.Composition.PRIMITIVE_LOW_TICK, 1f).compose()
+            vib.areAllPrimitivesSupported(android.os.VibrationEffect.Composition.PRIMITIVE_TICK) ->
+                android.os.VibrationEffect.startComposition().addPrimitive(android.os.VibrationEffect.Composition.PRIMITIVE_TICK, 0.6f).compose()
+            vib.areAllEffectsSupported(android.os.VibrationEffect.EFFECT_TICK) == android.os.Vibrator.VIBRATION_EFFECT_SUPPORT_YES ->
+                android.os.VibrationEffect.createPredefined(android.os.VibrationEffect.EFFECT_TICK)
+            vib.hasAmplitudeControl() -> android.os.VibrationEffect.createOneShot(6, 80)
+            else -> android.os.VibrationEffect.createOneShot(8, android.os.VibrationEffect.DEFAULT_AMPLITUDE)
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            vib.vibrate(e, android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_TOUCH))
+        } else {
+            vib.vibrate(e, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).build())
+        }
+    } catch (_: Throwable) {
+    }
 }
 
 // ---------------------------------------------------------------- hero
@@ -567,6 +599,69 @@ private fun StretchList(content: LazyListScope.() -> Unit) {
     }
 }
 
+// ---------------------------------------------------------------- app icon
+
+/** The launcher icons you can pick: Settings › App Icon. Each is an activity alias in the manifest. */
+private val ICONS = listOf("c1", "classic")
+
+private fun iconName(k: String) = if (k == "classic") "Classic" else "Badge"
+
+private fun iconComp(ctx: Context, k: String) =
+    ComponentName(ctx.packageName, "ambient.aem.Icon" + if (k == "classic") "Classic" else "C1")
+
+/** Which icon is on, read from Android itself, so Reset App Settings can't get out of step with it. */
+private fun currentIcon(ctx: Context): String =
+    if (ctx.packageManager.getComponentEnabledSetting(iconComp(ctx, "classic")) == android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED) "classic" else "c1"
+
+private fun setIcon(ctx: Context, k: String) {
+    val pm = ctx.packageManager
+    // Turn the new one on first, so there is never a moment with no launcher icon.
+    pm.setComponentEnabledSetting(iconComp(ctx, k), android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, android.content.pm.PackageManager.DONT_KILL_APP)
+    for (x in ICONS) {
+        if (x != k) pm.setComponentEnabledSetting(iconComp(ctx, x), android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP)
+    }
+}
+
+/** An icon as the launcher shows it: its two layers, cut to a squircle (the layers are 108 dp, the launcher shows 72). */
+@Composable
+private fun IconTilePreview(k: String, side: androidx.compose.ui.unit.Dp) {
+    val bg = if (k == "classic") R.drawable.ic_launcher_bg else R.drawable.ic_dark_bg
+    val fg = if (k == "classic") R.drawable.ic_launcher_fg else R.mipmap.ic_c1_fg
+    Box(Modifier.size(side).clip(SquircleShape(side * 0.28f)), contentAlignment = androidx.compose.ui.Alignment.Center) {
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(bg), contentDescription = null, modifier = Modifier.requiredSize(side * 1.5f))
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(fg), contentDescription = null, modifier = Modifier.requiredSize(side * 1.5f))
+    }
+}
+
+@Composable
+private fun IconsPage(back: () -> Unit) {
+    val ctx = LocalContext.current
+    var cur by remember { mutableStateOf(currentIcon(ctx)) }
+    Page(title = "App Icon", onBack = back, immersive = true) {
+        PageList {
+            item {
+                GroupCard {
+                    ICONS.forEachIndexed { i, k ->
+                        RadioButtonPreference(
+                            title = iconName(k),
+                            selected = cur == k,
+                            onClick = {
+                                if (cur != k) {
+                                    cur = k
+                                    setIcon(ctx, k)
+                                }
+                            },
+                            startAction = { IconTilePreview(k, 44.dp) },
+                            cardListPosition = cardListPositionOf(i, ICONS.size),
+                        )
+                    }
+                }
+            }
+            item { NoteCard("ColorOS may take Cue off your home screen when the icon changes. Add it again from the app drawer.") }
+        }
+    }
+}
+
 /** A landscape version of the app icon: the rings on a wide black card with a soft accent glow. */
 @Composable
 private fun Hero(pull: Float) {
@@ -602,10 +697,12 @@ private fun Hero(pull: Float) {
             )
         }
         val z = 1f + pull / 650f   // the logo grows as you pull
+        val classic = remember { currentIcon(ctx) == "classic" }
+        // Just the artwork, without the icon's dark tile.
         androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_fg),
+            painter = androidx.compose.ui.res.painterResource(if (classic) R.drawable.ic_launcher_fg else R.drawable.hero_c1),
             contentDescription = null,
-            modifier = Modifier.requiredSize(300.dp * z * (1f + 0.02f * breath)),
+            modifier = Modifier.requiredSize((if (classic) 300.dp else 200.dp) * z * (1f + 0.02f * breath)),
         )
     }
 }
