@@ -137,7 +137,7 @@ final class Updater {
             con.setReadTimeout(15000);
             con.setRequestProperty("Accept", "application/vnd.github+json");
             con.setRequestProperty("User-Agent", "Cue-Updater");
-            if (con.getResponseCode() != 200) { P.log(c, "update check: HTTP " + con.getResponseCode()); return null; }
+            if (con.getResponseCode() != 200) { P.log(c, "update check: HTTP " + con.getResponseCode()); return checkPage(c); }   // the API refused (hourly limit): ask the page
             JSONObject j;
             try (InputStream in = con.getInputStream()) { j = new JSONObject(readAll(in, 1024 * 1024)); }
             String tag = j.getString("tag_name").replaceFirst("^[vV]", "");
@@ -184,7 +184,7 @@ final class Updater {
             con.setConnectTimeout(15000);
             con.setReadTimeout(30000);
             con.setRequestProperty("User-Agent", "Cue-Updater");
-            if (con.getResponseCode() != 200) return checkPage(c);   // the API refused (hourly limit): ask the page
+            if (con.getResponseCode() != 200) return null;
             long total = con.getContentLengthLong(), done = 0;
             int last = -1;
             try (InputStream in = con.getInputStream(); OutputStream out = new FileOutputStream(f)) {
