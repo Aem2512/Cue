@@ -4,6 +4,9 @@
 
 
 
+
+## 1.4.10
+- Fixed: the update check could say "Up to date" when a newer version was out. When GitHub's API refuses (its hourly limit), the check now asks the releases page instead, which has no such limit.
 ## 1.4.9
 - New icon: a coral badge with a frosted dot, in the Flux dark style. The old icon stays in Settings › App Icon. Your home screen icon may need adding again once after this update.
 - Sliders tick under your finger again: they now use the vibration motor directly, so it works on every phone.
