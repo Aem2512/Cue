@@ -22,7 +22,7 @@ final class Backup {
 
     // learned from the phone itself, not settings: never exported
     private static final Set<String> SKIP = new HashSet<>(java.util.Arrays.asList("sysHidden", "warnDismissed",
-            "updLatest", "updNotes", "updUrl", "updChecked", "updNotified", "overlayNoWake", "overlayWakeFails"));
+            "updLatest", "updNotes", "updUrl", "updChecked", "updNotified", "updTaps", "overlayNoWake", "overlayWakeFails"));
 
     static boolean write(Context c, Uri uri) {
         try {

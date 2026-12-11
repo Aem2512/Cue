@@ -1,6 +1,9 @@
 # Changelog
 
 
+
+## 1.4.7
+- Check Now asks GitHub at most 3 times in 30 minutes while you are up to date; more taps show the last answer. If GitHub doesn't answer, a check from the last hour is shown instead of "Couldn't check".
 ## 1.4.6
 - The glow behind the icon in Settings is the icon's own coral instead of the phone's theme colour.
 ## 1.4.5
