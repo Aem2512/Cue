@@ -5,6 +5,8 @@
 
 
 
+## 1.5.0
+- New: Beta Versions on the Updates page. Turn it on to get test versions of Cue before everyone else, from Check Now and the automatic check. They may have bugs. A test version shows as Beta.
 ## 1.4.10
 - Fixed: the update check could say "Up to date" when a newer version was out. When GitHub's API refuses (its hourly limit), the check now asks the releases page instead, which has no such limit.
 ## 1.4.9
