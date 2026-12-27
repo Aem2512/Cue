@@ -407,7 +407,7 @@ final class Updater {
         schedule(c, true);
     }
 
-    /** (Re)schedules the quiet background check. Called when Settings opens and when Cue's listener starts. */
+    /** (Re)schedules the quiet background check. Called when Settings opens, when Cue's listener starts and after an update. */
     static void schedule(Context c, boolean force) {
         try {
             JobScheduler js = c.getSystemService(JobScheduler.class);

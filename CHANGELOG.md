@@ -5,6 +5,9 @@
 
 
 
+## 1.5.1
+- Fixed: the automatic update check never ran on Android 14 and newer. It now starts by itself after this update. Check Now always worked.
+- For this, Cue can now see whether the phone is online (Android's "view network connections", no question asked).
 ## 1.5.0
 - New: Beta Versions on the Updates page. Turn it on to get test versions of Cue before everyone else, from Check Now and the automatic check. They may have bugs. A test version shows as Beta.
 ## 1.4.10
